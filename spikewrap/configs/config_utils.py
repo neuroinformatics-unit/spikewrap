@@ -151,7 +151,7 @@ def save_config_dict(config_dict: dict, name: str, folder: Path | None = None):
     _utils._dump_dict_to_yaml(output_filepath, config_dict)
 
 
-def load_config_dict(filepath: Path) -> dict:
+def load_config_dict(filepath: Path | str) -> dict:
     """
     Load a configuration dictionary from a YAML file.
 
@@ -165,6 +165,7 @@ def load_config_dict(filepath: Path) -> dict:
     dict
         The configs dict loaded from the YAML file.
     """
+    filepath = Path(filepath)
     if not filepath.is_file():
         raise FileNotFoundError(f"No file found at {filepath}.")
 
